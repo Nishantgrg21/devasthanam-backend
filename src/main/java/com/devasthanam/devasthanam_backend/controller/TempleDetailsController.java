@@ -1,21 +1,28 @@
 package com.devasthanam.devasthanam_backend.controller;
 
+
+import com.devasthanam.devasthanam_backend.dto.TempleDetailsRequestDTO;
 import com.devasthanam.devasthanam_backend.entity.TempleDetails;
 import com.devasthanam.devasthanam_backend.service.TempleDetailsService;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+
 
 @RestController
 @RequestMapping("/api/temples")
 @CrossOrigin(origins = "*")
 public class TempleDetailsController {
 
+
     @Autowired
     private TempleDetailsService service;
 
 
+
+    // Get All Temples
     @GetMapping
     public List<TempleDetails> getAllTemples() {
 
@@ -24,46 +31,51 @@ public class TempleDetailsController {
     }
 
 
-//Get Temple By ID
+
+    // Get Temple By ID
     @GetMapping("/{id}")
-public TempleDetails getTempleById(
-        @PathVariable Long id){
+    public TempleDetails getTempleById(
+            @PathVariable Long id){
 
-    return service.getTempleById(id);
+        return service.getTempleById(id);
 
-}
+    }
 
 
-//Add New Temple
-@PostMapping
+
+    // Add New Temple
+    @PostMapping
 public TempleDetails createTemple(
-        @RequestBody TempleDetails temple){
+        @RequestBody TempleDetailsRequestDTO dto){
 
-    return service.saveTemple(temple);
+    return service.saveTemple(dto);
 
 }
 
-//Update Temple
-@PutMapping("/{id}")
-public TempleDetails updateTemple(
+
+
+    // Update Temple
+    @PutMapping("/{id}")
+ public TempleDetails updateTemple(
         @PathVariable Long id,
-        @RequestBody TempleDetails temple){
+        @RequestBody TempleDetailsRequestDTO dto){
 
-    return service.updateTemple(id, temple);
-
-}
-
-
-//Delete Temple
-@DeleteMapping("/{id}")
-public String deleteTemple(
-        @PathVariable Long id){
-
-    service.deleteTemple(id);
-
-    return "Temple deleted successfully";
+    return service.updateTemple(id, dto);
 
 }
+
+
+
+    // Delete Temple
+    @DeleteMapping("/{id}")
+    public String deleteTemple(
+            @PathVariable Long id){
+
+        service.deleteTemple(id);
+
+        return "Temple deleted successfully";
+
+    }
 
 
 }
